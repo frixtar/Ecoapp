@@ -17,7 +17,8 @@ export default function Navbar() {
   const links = [
     { href: "/", label: "Inicio" },
     { href: "/rutas", label: "Rutas" },
-    { href: "/clasificacion", label: "Clasificación" },
+    { href: "/clasificacion", label: "Clasificación con IA" },
+    { href: "/catalogo", label: "Catálogo" },
     { href: "/contacto", label: "Contacto" },
   ];
 
@@ -147,12 +148,7 @@ export default function Navbar() {
                   {l.label}
                 </Link>
               </li>
-            ))}
-            <li>
-              <Link href="/clasificacion" className="nav-cta">
-                Clasificar Residuo
-              </Link>
-            </li>
+            ))}  
           </ul>
 
           <button className="nav-burger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menú">
