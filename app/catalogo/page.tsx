@@ -1,6 +1,6 @@
 "use client";
 import { Leaf, Trash2, AlertTriangle, Recycle } from "lucide-react";
-import "../estilos/catalogo.css"; // Importación del nuevo estilo separado
+import "../estilos/catalogo.css";
 
 const CLASIFICACIONES = [
   {
@@ -8,9 +8,9 @@ const CLASIFICACIONES = [
     color: "bg-green-600",
     textoClass: "text-green-700",
     descripcion: "Restos de comida y materiales biodegradables.",
-    ejemplos: ["Frutas", "Verduras", "Café", "Pasto"],
+    ejemplos: ["Frutas", "Verduras", "Café", "Pasto, Carne"],
     icono: <Leaf className="text-white" size={20} />,
-    imagen: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80"
+    imagen: "/imagen/fruta.jpeg "
   },
   {
     titulo: "Inorgánicos Reciclables",
@@ -19,7 +19,7 @@ const CLASIFICACIONES = [
     descripcion: "Papel, cartón, vidrio y plásticos limpios.",
     ejemplos: ["PET", "Latas", "Cajas", "Vidrio"],
     icono: <Recycle className="text-white" size={20} />,
-    imagen: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=400&q=80"
+    imagen: "/imagen/latas.jpeg"
   },
   {
     titulo: "Inorgánicos No Reciclables",
@@ -28,7 +28,7 @@ const CLASIFICACIONES = [
     descripcion: "Residuos difíciles de aprovechar o contaminados.",
     ejemplos: ["Servilletas", "Papel Sanitario", "Colillas"],
     icono: <Trash2 className="text-white" size={20} />,
-    imagen: "https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=400&q=80"
+    imagen: "/imagen/servilleta.jpeg"
   },
   {
     titulo: "Manejo Especial",
@@ -37,7 +37,7 @@ const CLASIFICACIONES = [
     descripcion: "Electrónicos y residuos de gran volumen.",
     ejemplos: ["Pilas", "Celulares", "Muebles", "Llantas"],
     icono: <AlertTriangle className="text-white" size={20} />,
-    imagen: "https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=400&q=80"
+    imagen: "/imagen/pilas.jpeg"
   }
 ];
 

@@ -1,7 +1,7 @@
 /* src/app/estilos/catalogo.css */
 
 .catalogo-container {
-    padding-bottom: 8rem; /* Espacio para el navbar inferior */
+    padding-bottom: 6rem;
     padding-top: 2rem;
     padding-left: 1.25rem;
     padding-right: 1.25rem;
@@ -39,7 +39,6 @@
         grid-template-columns: repeat(2, 1fr);
     }
 }
-
 .cat-card-custom {
     display: flex;
     flex-direction: column;
@@ -55,10 +54,9 @@
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
 }
 
-/* Imagen Cuadrada */
 .cat-image-wrapper {
     width: 100%;
-    aspect-ratio: 1 / 1; /* Esto hace que la imagen sea siempre un cuadrado perfecto */
+    aspect-ratio: 16 / 9;
     position: relative;
     overflow: hidden;
 }
@@ -85,7 +83,7 @@
     z-index: 10;
 }
 
-/* Contenido de texto */
+
 .cat-content {
     padding: 1.5rem;
     flex-grow: 1;

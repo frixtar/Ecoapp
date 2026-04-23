@@ -88,7 +88,7 @@ export default function Home() {
               <Link href="/rutas" className="btn-green">
                 📍 Ver rutas en vivo
               </Link>
-              <Link href="/clasificacion" className="btn-outline">
+              <Link href="/clasificacion" className="btn-clasificador">
                 ♻️ Clasificar residuo
               </Link>
             </div>
@@ -152,15 +152,14 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="text-center mt-10">
-            <Link href="/catalogo" className="btn-green">
+          <div className="btn-wrapper">
+            <Link href="/catalogo" className="btn-cat">
               🔍 Ver catálogo completo
             </Link>
           </div>
         </div>
       </section>
 
-      {/* CÓMO FUNCIONA */}
       <section className="section how-section">
         <div className="section-inner">
           <span className="section-label">Cómo funciona</span>
