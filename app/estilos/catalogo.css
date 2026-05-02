@@ -8,7 +8,7 @@
 .search-icon {
     position: absolute;
     left: 1rem;
-    color: #9ca3af;
+    color: #e43105;
 }
 
 .search-input {
@@ -58,7 +58,7 @@
     padding-top: 2rem;
     padding-left: 1.25rem;
     padding-right: 1.25rem;
-    background-color: #ffffff;
+    background-color: #96e074;
     min-height: 100vh;
 }
 
