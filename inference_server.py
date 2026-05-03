@@ -4,15 +4,12 @@ from flask_cors import CORS
 import base64, tempfile, os
 
 app = Flask(__name__)
-# Permitir específicamente el origen de tu app Next.js (usualmente localhost:3000)
 CORS(app, resources={r"/*": {"origins": "*"}}) 
 
-# ── CARGAR MODELO ─────────────────────────────────────────────────────────────
 print("🤖 Cargando modelo YOLO...")
 try:
-    # Asegúrate de que el archivo best.pt esté en la misma carpeta que este script
     model = YOLO("best.pt") 
-    print(f"✅ Modelo cargado — Clases detectadas: {model.names}")
+    print(f"✅ Modelo cargado — Clases: {model.names}")
 except Exception as e:
     print(f"❌ Error al cargar best.pt: {e}")
 
@@ -29,38 +26,49 @@ def inferir():
         if not image_b64:
             return jsonify({"error": "imageBase64 requerido"}), 400
 
-        # 🛠️ TRUCO: Limpiar el prefijo si viene de un <canvas> o <video> de Next.js
         if "," in image_b64:
             image_b64 = image_b64.split(",")[1]
 
-        # Decodificar
         img_bytes = base64.b64decode(image_b64)
         
         with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as f:
             f.write(img_bytes)
             tmp_path = f.name
 
-        # Inferencia (imgsz debe ser el mismo que usaste en el entrenamiento)
         results = model.predict(tmp_path, verbose=False, imgsz=224)
         probs = results[0].probs
 
-        # Obtener el nombre de la clase
-        clase_detectada = results[0].names[probs.top1]
-        confianza = float(probs.top1conf)
+        # ── Lógica Multi-Clase ──────────────────────────────────────────
+        detecciones_multiples = []
+        
+        # Iteramos sobre las probabilidades de todas las clases
+        for i, conf in enumerate(probs.data.tolist()):
+            # Bajamos el umbral a 15% (0.15) para captar objetos secundarios
+            if conf > 0.50: 
+                detecciones_multiples.append({
+                    "clase": results[0].names[i],
+                    "confianza": float(conf)
+                })
+
+        # Ordenar por confianza (de mayor a menor)
+        detecciones_multiples = sorted(detecciones_multiples, key=lambda x: x['confianza'], reverse=True)
 
         os.unlink(tmp_path)
 
-        print(f"🎯 Detectado: {clase_detectada} ({confianza:.2%})")
+        if not detecciones_multiples:
+            return jsonify({"clase": "12_no_reciclable", "confianza": 0, "multiples": []})
+
+        print(f"🎯 Detecciones: {[d['clase'] for d in detecciones_multiples]}")
 
         return jsonify({
-            "clase": clase_detectada, # Debe coincidir con las llaves de CLASES_INFO en Next.js
-            "confianza": confianza
+            "clase": detecciones_multiples[0]["clase"], # La más probable
+            "confianza": detecciones_multiples[0]["confianza"],
+            "multiples": detecciones_multiples # Lista completa para Next.js
         })
 
     except Exception as e:
-        print(f"❌ Error en inferencia: {e}")
+        print(f"❌ Error: {e}")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
-    # Importante: host='0.0.0.0' permite conexiones externas si es necesario
     app.run(host='0.0.0.0', port=5001, debug=False)
