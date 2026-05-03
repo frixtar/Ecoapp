@@ -34,7 +34,7 @@ const CLASIFICACIONES = [
       "Si el papel está muy sucio, es mejor desecharlo en orgánicos."
     ],
     icono: <Recycle className="text-white" color="green" size={50} />,
-    imagen: "/imagen/latas.jpeg" 
+    imagen: "/imagen/carton.jpg" 
   },
   {
     id: "pet",
@@ -50,7 +50,7 @@ const CLASIFICACIONES = [
       "No incluyas plásticos que no sean PET, como juguetes o utensilios."
     ],
     icono: <Recycle className="text-white" color="green" size={50} />,
-    imagen: "/imagen/servilleta.jpeg"
+    imagen: "/imagen/pet.jpeg"
   },
   {
     id: "vid",
@@ -66,7 +66,7 @@ const CLASIFICACIONES = [
       "Si el vidrio está roto, envuélvelo en papel antes de desecharlo para evitar accidentes."
     ],
     icono: <BottleWine className="text-white" color="yellow" size={50} />,
-    imagen: "/imagen/pilas.jpeg"
+    imagen: "/imagen/vidrio.jpg"
   },
   {
     id: "met",
@@ -82,7 +82,7 @@ const CLASIFICACIONES = [
       "No incluyas objetos metálicos que no sean reciclables, como utensilios o juguetes."
     ],
     icono: <Cylinder className="text-white" color="yellow" size={50} />,
-    imagen: "/imagen/pilas.jpeg"
+    imagen: "/imagen/latas.jpeg"
   },
   {
     id: "tex",
@@ -98,7 +98,7 @@ const CLASIFICACIONES = [
       "No incluyas ropa con manchas de aceite o productos químicos."
     ],
     icono: <Footprints className="text-white" color="yellow" size={50} />,
-    imagen: "/imagen/pilas.jpeg"
+    imagen: "/imagen/textil.jpg"
   },
   {
     id: "pel",

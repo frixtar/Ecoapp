@@ -1,0 +1,35 @@
+description: Ultralytics YOLOv8s-cls model trained on /content/ClasificacionOaxaca-1
+author: Ultralytics
+date: '2026-05-02T18:35:39.793516'
+version: 8.4.46
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 1
+task: classify
+batch: 1
+imgsz:
+- 224
+- 224
+names:
+  0: 01_organico
+  1: 02_papel_carton
+  2: 03_plastico_pet
+  3: 04_vidrio
+  4: 05_metales
+  5: 06_textiles
+  6: 07_peligroso
+  7: 08_electronico
+  8: 09_hospitalario
+  9: 10_construccion
+  10: 11_agricola
+  11: 12_no_reciclable
+  12: 13_compostable
+args:
+  data: null
+  batch: 1
+  fraction: 1.0
+  half: false
+  int8: false
+  nms: false
+channels: 3
+end2end: false

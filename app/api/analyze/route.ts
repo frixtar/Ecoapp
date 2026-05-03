@@ -9,54 +9,31 @@ const CLASES_INFO: Record<string, {
   color: string;
   emoji: string;
 }> = {
-  "01_organico": {
-    clasificacion: "Orgánico",
-    contenedor: "Contenedor café — Orgánicos",
-    color: "brown",
-    emoji: "🍂",
-  },
-  "02_papel_carton": {
-    clasificacion: "Inorgánico Reciclable",
-    contenedor: "Contenedor azul — Papel y Cartón",
-    color: "blue",
-    emoji: "📦",
-  },
-  "03_plastico_pet": {
-    clasificacion: "Inorgánico Reciclable",
-    contenedor: "Contenedor azul — Plástico PET",
-    color: "blue",
-    emoji: "🍶",
-  },
-  "04_vidrio": {
-    clasificacion: "Inorgánico Reciclable",
-    contenedor: "Contenedor verde — Vidrio",
-    color: "green",
-    emoji: "🫙",
-  },
-  "05_metales": {
-    clasificacion: "Inorgánico Reciclable",
-    contenedor: "Contenedor amarillo — Metales",
-    color: "yellow",
-    emoji: "🥫",
-  },
-  "06_peligroso": {
-    clasificacion: "Peligroso",
-    contenedor: "Centro especializado — CIRRSU Oaxaca",
-    color: "red",
-    emoji: "☣️",
-  },
-  "07_electronico": {
-    clasificacion: "Manejo Especial",
-    contenedor: "Punto ECOOAP — Electrónicos",
-    color: "purple",
-    emoji: "🖥️",
-  },
-  "08_no_reciclable": {
-    clasificacion: "No Reciclable",
-    contenedor: "Contenedor negro — Relleno sanitario",
-    color: "gray",
-    emoji: "🚫",
-  },
+  "01_organico": { 
+    clasificacion: "Orgánico", 
+    contenedor: "Contenedor café — Orgánicos", 
+    color: "brown", 
+    emoji: "🍂" },
+  "02_papel_carton": { 
+    clasificacion: "Inorgánico Reciclable", 
+    contenedor: "Contenedor azul — Papel y Cartón", 
+    color: "blue", 
+    emoji: "📦" },
+  "03_plastico_pet": { 
+    clasificacion: "Inorgánico Reciclable", 
+    contenedor: "Contenedor azul — Plástico PET", 
+    color: "blue", 
+    emoji: "🍶" },
+  "04_vidrio": { clasificacion: "Inorgánico Reciclable", contenedor: "Contenedor verde — Vidrio", color: "green", emoji: "🫙" },
+  "05_metales": { clasificacion: "Inorgánico Reciclable", contenedor: "Contenedor amarillo — Metales", color: "yellow", emoji: "🥫" },
+  "06_textiles": { clasificacion: "Manejo Especial", contenedor: "Punto ECOOAP — Donación/Reciclaje", color: "orange", emoji: "👕" },
+  "07_peligroso": { clasificacion: "Peligroso", contenedor: "Centro especializado — CIRRSU", color: "red", emoji: "☣️" },
+  "08_electronico": { clasificacion: "Manejo Especial", contenedor: "Punto ECOOAP — Tecno-Reciclaje", color: "purple", emoji: "🖥️" },
+  "09_hospitalario": { clasificacion: "Riesgo Biológico", contenedor: "Contenedor Rojo — Manejo Especial", color: "rose", emoji: "🏥" },
+  "10_construccion": { clasificacion: "Manejo Especial", contenedor: "Escombrera autorizada", color: "stone", emoji: "🧱" },
+  "11_agricola": { clasificacion: "Manejo Especial", contenedor: "Acopio de envases vacíos", color: "lime", emoji: "🚜" },
+  "12_no_reciclable": { clasificacion: "Inorgánico No Reciclable", contenedor: "Contenedor gris/negro", color: "gray", emoji: "🗑️" },
+  "13_compostable": { clasificacion: "Orgánico Compostable", contenedor: "Composta casera / Punto Verde", color: "emerald", emoji: "🌱" },
 };
 
 // ── Paso 1: Clasificar con YOLO local ─────────────────────────────────────────
@@ -127,6 +104,15 @@ Responde ÚNICAMENTE con JSON válido (sin markdown, sin backticks):
     .trim();
 
   return JSON.parse(text);
+
+  const rawText = response.content
+    .map((b) => (b.type === "text" ? b.text : ""))
+    .join("");
+
+    const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error("No se encontró JSON en la respuesta");
+
+    return JSON.parse(jsonMatch[0]);
 }
 
 // ── Handler principal ─────────────────────────────────────────────────────────
