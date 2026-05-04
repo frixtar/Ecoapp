@@ -1,0 +1,433 @@
+/* ═══════════════════════════════════════════════════════════════
+   ECOOAP — Clasificación de Residuos
+   Tema: Orgánico / Moderno / Científico
+   Fuentes: Syne (display) + DM Sans (body)
+═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+  --green-900: #052e16;
+  --green-800: #14532d;
+  --green-700: #15803d;
+  --green-500: #22c55e;
+  --green-400: #4ade80;
+  --green-100: #dcfce7;
+  --green-50:  #f0fdf4;
+
+  --gray-950: #09090b;
+  --gray-900: #18181b;
+  --gray-100: #f4f4f5;
+  --gray-50:  #fafafa;
+
+  --white: #ffffff;
+  --border: rgba(0,0,0,0.07);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 20px 48px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.06);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+/* ── Reset base ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Página raíz ───────────────────────────────────────────── */
+.clasi-root {
+  min-height: 100vh;
+  background: var(--gray-50);
+  font-family: var(--font-body);
+  color: var(--gray-900);
+  padding-top: 68px;
+}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+.clasi-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 24px 64px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(34,197,94,0.18) 0%, transparent 70%),
+    linear-gradient(180deg, #f0fdf4 0%, #fafafa 100%);
+  border-bottom: 1px solid var(--green-100);
+}
+
+.clasi-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(34,197,94,0.12) 1px, transparent 0);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, black 20%, transparent 80%);
+  pointer-events: none;
+}
+
+.clasi-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.clasi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.25);
+  color: var(--green-700);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.clasi-badge-dot {
+  width: 6px; height: 6px;
+  background: var(--green-500);
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.4); opacity: 0.6; }
+}
+
+.clasi-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 800;
+  color: var(--green-900);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+}
+
+.clasi-hero h1 em {
+  font-style: normal;
+  color: var(--green-700);
+}
+
+.clasi-hero p {
+  font-size: 16px;
+  color: #4b5563;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── Layout principal ──────────────────────────────────────── */
+.clasi-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.clasi-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.clasi-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.clasi-card-header {
+  padding: 20px 24px 18px;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.clasi-card-icon {
+  width: 38px; height: 38px;
+  border-radius: 10pxclasi;
+  background: var(--green-50);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.clasi-card-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green-900);
+  margin: 0 0 2px;
+}
+
+.clasi-card-sub {
+  font-size: 12px;
+  color: #9ca3af;
+  margin: 0;
+  font-weight: 400;
+}
+
+.clasi-card-body {
+  padding: 24px;
+}
+
+/* Scanner tiene más padding */
+.scanner-card .clasi-card-body {
+  padding: 20px;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+.clasi-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Puntos de acopio ──────────────────────────────────────── */
+.acopio-item {
+  padding: 14px 16px;
+  background: var(--gray-50);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.acopio-item:hover {
+  background: var(--green-50);
+  border-color: rgba(34,197,94,0.2);
+  transform: translateX(3px);
+}
+
+.acopio-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.acopio-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.acopio-tipo {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 50px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.acopio-desc {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+
+.acopio-dir {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* ── Reglas de oro ─────────────────────────────────────────── */
+.regla-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.regla-item:last-child { border-bottom: none; }
+
+.regla-icon {
+  width: 36px; height: 36px;
+  background: var(--green-50);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.regla-tip {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 3px;
+}
+
+.regla-desc {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Catálogo ──────────────────────────────────────────────── */
+.clasi-catalogo {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.catalogo-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.catalogo-header h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--green-900);
+  letter-spacing: -0.5px;
+  margin: 0 0 4px;
+}
+
+.catalogo-header p {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.catalogo-count {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--green-500);
+  line-height: 1;
+}
+
+.catalogo-count-label {
+  font-size: 11px;
+  color: #9ca3af;
+  text-align: right;
+  display: block;
+}
+
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+/* ── Tarjeta de catálogo ───────────────────────────────────── */
+.cat-card {
+  border-radius: var(--radius-md);
+  border: 1.5px solid;
+  padding: 18px;
+  transition: all 0.2s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.cat-card::before {
+  content: attr(data-id);
+  position: absolute;
+  top: -8px; right: 8px;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 800;
+  color: currentColor;
+  opacity: 0.06;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.cat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.cat-emoji-box {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.cat-id-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+.cat-nombre {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.cat-contenedor {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.65;
+  margin: 0 0 12px;
+}
+
+.cat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cat-tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 50px;
+  font-weight: 500;
+  background: rgba(0,0,0,0.06);
+}
+
+/* ── Animaciones de entrada ────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.clasi-hero-inner { animation: fadeUp 0.6s ease 0.1s both; }
+.clasi-main       { animation: fadeUp 0.6s ease 0.2s both; }
+.clasi-catalogo   { animation: fadeUp 0.6s ease 0.3s both; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .clasi-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .clasi-hero { padding: 56px 16px 48px; }
+  .clasi-main { padding: 24px 16px; }
+  .clasi-catalogo { padding: 0 16px 48px; }
+  .catalogo-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
